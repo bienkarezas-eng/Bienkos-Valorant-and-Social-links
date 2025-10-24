@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienkarezas - Valorant Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff4655;
+            --secondary: #0f1923;
+            --accent: #1f2d3d;
+            --light: #ece8e1;
+            --dark: #0a0f17;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(15, 25, 35, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 80px;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 15, 23, 0.8);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--light), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .rank-badge {
+            display: inline-block;
+            background: var(--accent);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            margin-bottom: 30px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        /* Settings Section */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .settings-card {
+            background: var(--accent);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .settings-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            background: var(--secondary);
+            padding: 15px 20px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .card-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header i {
+            color: var(--primary);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-name {
+            color: #ccc;
+        }
+
+        .setting-value {
+            font-weight: 600;
+        }
+
+        /* Social Links */
+        .social-section {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .social-card {
+            background: var(--accent);
+            border-radius: 10px;
+            padding: 30px;
+            width: 200px;
+            transition: transform 0.3s, background 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px);
+            background: var(--secondary);
+        }
+
+        .social-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .social-card.tiktok .social-icon {
+            color: #000000;
+        }
+
+        .social-card.guns-lol .social-icon {
+            color: #ff4655;
+        }
+
+        .social-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .social-card a {
+            color: var(--light);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: var(--primary);
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .social-card a:hover {
+            background: #e03e4c;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 2px solid var(--primary);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-crosshairs"></i>
+                    <span>BIENKAREZAS</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#settings">Settings</a></li>
+                        <li><a href="#social">Social Links</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>BIENKAREZAS</h1>
+                <p>Valorant Player & Content Creator</p>
+                <div class="rank-badge">
+                    <i class="fas fa-trophy"></i> Competitive Player
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Settings Section -->
+            <section id="settings">
+                <div class="section-title">
+                    <h2>Valorant Settings</h2>
+                </div>
+                
+                <div class="settings-grid">
+                    <!-- Mouse Settings -->
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-mouse"></i> Mouse Settings</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="setting-item">
+                                <span class="setting-name">DPI</span>
+                                <span class="setting-value">800</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Sensitivity</span>
+                                <span class="setting-value">0.35</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">eDPI</span>
+                                <span class="setting-value">280</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Scoped Sensitivity</span>
+                                <span class="setting-value">1.0</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Polling Rate</span>
+                                <span class="setting-value">1000 Hz</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Crosshair Settings -->
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-crosshairs"></i> Crosshair</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="setting-item">
+                                <span class="setting-name">Color</span>
+                                <span class="setting-value">Cyan</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Outlines</span>
+                                <span class="setting-value">On / 1</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Center Dot</span>
+                                <span class="setting-value">Off</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Inner Lines</span>
+                                <span class="setting-value">1/4/2/4</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Fade/Movement Error</span>
+                                <span class="setting-value">Off</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video Settings -->
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-video"></i> Video Settings</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="setting-item">
+                                <span class="setting-name">Resolution</span>
+                                <span class="setting-value">1920x1080</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Display Mode</span>
+                                <span class="setting-value">Fullscreen</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Graphics Quality</span>
+                                <span class="setting-value">Low</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Multithreaded Rendering</span>
+                                <span class="setting-value">On</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Material Quality</span>
+                                <span class="setting-value">Low</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Keybinds -->
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-keyboard"></i> Keybinds</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="setting-item">
+                                <span class="setting-name">Walk</span>
+                                <span class="setting-value">L-Shift</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Crouch</span>
+                                <span class="setting-value">L-Ctrl</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Use Object</span>
+                                <span class="setting-value">F</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Equip Primary</span>
+                                <span class="setting-value">1</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-name">Equip Secondary</span>
+                                <span class="setting-value">2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="https://settings.gg/valorant/24k" target="_blank" style="display: inline-block; padding: 12px 30px; background: var(--primary); color: white; text-decoration: none; border-radius: 5px; font-weight: 600; transition: background 0.3s;">
+                        View Full Settings on Settings.GG
+                    </a>
+                </div>
+            </section>
+            
+            <!-- Social Links Section -->
+            <section id="social" class="social-section">
+                <div class="section-title">
+                    <h2>Social Links</h2>
+                </div>
+                
+                <div class="social-links">
+                    <div class="social-card guns-lol">
+                        <div class="social-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3>Guns.lol</h3>
+                        <p>My gaming profile and stats</p>
+                        <a href="https://guns.lol/bienkarezas" target="_blank">Visit Profile</a>
+                    </div>
+                    
+                    <div class="social-card tiktok">
+                        <div class="social-icon">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+                        <h3>TikTok</h3>
+                        <p>Valorant clips and content</p>
+                        <a href="https://www.tiktok.com/@bienkarezas" target="_blank">Follow Me</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- About Section -->
+            <section id="about">
+                <div class="section-title">
+                    <h2>About Me</h2>
+                </div>
+                
+                <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <p style="margin-bottom: 20px; font-size: 1.1rem;">
+                        Hi, I'm Bienkarezas, a passionate Valorant player and content creator. I love sharing my gameplay, strategies, and settings with the community.
+                    </p>
+                    <p style="margin-bottom: 20px; font-size: 1.1rem;">
+                        Feel free to check out my settings and social links above. Don't hesitate to reach out if you have any questions about my setup or want to play together!
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-crosshairs"></i> BIENKAREZAS
+                </div>
+                <p>Valorant Player & Content Creator</p>
+                <div class="copyright">
+                    &copy; 2023 Bienkarezas. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(15, 25, 35, 0.95)';
+            } else {
+                header.style.backgroundColor = 'rgba(15, 25, 35, 0.9)';
+            }
+        });
+    </script>
+</body>
+</html>
